@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Careers | University IT Club</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eef4ff, #f8fafc);
+  color: #1f2937;
+}
+header {
+  background: linear-gradient(135deg, #0D1B2A, #1B4965);
+  color: white;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+header h1 { font-size: 3rem; margin: 0; }
+header p { font-size: 1.2rem; opacity: .9; }
+main {
+  max-width: 900px;
+  margin: -2rem auto 2rem;
+  padding: 0 1rem;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+.badge {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: .4rem .8rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  margin-bottom: 1rem;
+}
+#jobs {
+  list-style: none;
+  padding: 0;
+}
+#jobs li {
+  padding: 1rem;
+  margin: .8rem 0;
+  border-radius: 12px;
+  background: #f8fafc;
+  border-left: 5px solid #2563eb;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>We Are Hiring!</h1>
+  <p>Join our engineering team and build reliable infrastructure.</p>
+</header>
+
+<main>
+  <div class="card">
+    <span class="badge">Open Positions</span>
+    <h2>Careers at the University IT Club</h2>
+    <ul id="jobs"><li>Loading positions...</li></ul>
+  </div>
+</main>
+
+<script>
+fetch('/api/jobs')
+.then(r => r.json())
+.then(jobs => {
+  const ul = document.getElementById('jobs');
+  ul.innerHTML = jobs.map(j => `<li>${j.title}</li>`).join('');
+})
+.catch(() => {
+  document.getElementById('jobs').innerHTML = '<li>Could not load jobs.</li>';
+});
+</script>
+</body>
+</html>
